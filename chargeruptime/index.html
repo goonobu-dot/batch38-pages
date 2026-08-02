@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Charger Uptime — Support</title>
+<style>
+:root{color-scheme:light dark}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.65;
+     max-width:44rem;margin:0 auto;padding:2rem 1.25rem 4rem;color:#16202b;background:#fff}
+@media (prefers-color-scheme:dark){body{color:#e8eef5;background:#12181f}a{color:#6fd6a2}}
+h1{font-size:1.8rem;margin-bottom:.2rem}
+h2{font-size:1.15rem;margin-top:2.2rem;border-bottom:1px solid rgba(128,128,128,.3);padding-bottom:.3rem}
+.sub{color:#667;margin-top:0}
+code{background:rgba(128,128,128,.15);padding:.1rem .35rem;border-radius:.25rem}
+.note{border-left:3px solid #40d68e;padding:.6rem 0 .6rem 1rem;margin:1.5rem 0;background:rgba(64,214,142,.07)}
+footer{margin-top:3rem;font-size:.85rem;color:#778}
+</style>
+</head>
+<body>
+<h1>Charger Uptime</h1>
+<p class="sub">Outage records and uptime calculation for EV charging ports.</p>
+
+<p>Charger Uptime is an offline iPhone and iPad app for the people who keep public EV charging
+ports running. You record outages as they happen, mark which minutes are excludable, and the app
+calculates a trailing twelve-month uptime percentage per port.</p>
+
+<div class="note">
+<strong>Not affiliated with any government agency.</strong> This app is not affiliated with,
+endorsed by, or connected to the Federal Highway Administration, the U.S. Department of
+Transportation, or any other agency. It performs the arithmetic published in 23 CFR § 680.116(b)
+on the records you enter. It does not interpret regulations and does not guarantee compliance.
+Verify all figures before submitting them.
+</div>
+
+<h2>How uptime is calculated</h2>
+<p>The app uses the equation published in 23 CFR § 680.116(b):</p>
+<p><code>&mu; = ((525,600 &minus; (T_outage &minus; T_excluded)) &divide; 525,600) &times; 100</code></p>
+<p>525,600 is the number of minutes in a year. <code>T_outage</code> is the total recorded outage
+minutes inside the trailing twelve months. <code>T_excluded</code> is the part of that time
+attributable to electric utility interruptions, vehicle faults, scheduled maintenance, vandalism,
+or natural disasters.</p>
+<p>Because the regulation only allows those minutes to be excluded when the operator can
+demonstrate the port would otherwise have been operational, the app will not exclude an outage
+until you have added a note or an attachment to it.</p>
+
+<h2>Remaining allowance</h2>
+<p>Maintaining more than 97% uptime leaves 15,768 minutes of chargeable downtime in a year. The
+dashboard shows how much of that remains for each port, so you can see whether a port is heading
+for trouble before the year closes.</p>
+
+<h2>What the app does</h2>
+<ul>
+<li>Records outages with start and end times, cause, error code, corrective action, and evidence</li>
+<li>Separates excludable minutes from chargeable minutes, with an evidence requirement</li>
+<li>Shows a trailing twelve-month uptime percentage and monthly breakdown per port</li>
+<li>Records annual electrical tests and ground fault verifications</li>
+<li>Exports quarterly and annual PDF reports, plus CSV of the raw records</li>
+<li>Keeps a revision history when you correct a finalized record</li>
+</ul>
+
+<h2>What the app does not do</h2>
+<ul>
+<li>It does not talk to chargers or any network. There is no OCPP, no telemetry, no automatic data collection.</li>
+<li>It does not decide whether a requirement applies to you.</li>
+<li>It does not submit anything to anyone.</li>
+</ul>
+
+<h2>Privacy</h2>
+<p>The app works entirely offline. No account is required and nothing is sent anywhere.
+See the <a href="privacy/">privacy policy</a>.</p>
+
+<h2>Support</h2>
+<p>Questions, bug reports, and feature requests:
+<a href="mailto:goonobu@gmail.com">goonobu@gmail.com</a></p>
+
+<footer>© 2026 Go Onobu. Charger Uptime is a one-time purchase with no subscriptions and no in-app purchases.</footer>
+</body>
+</html>
